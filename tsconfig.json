@@ -10,6 +10,7 @@
     "module": "nodenext",
     "target": "esnext",
     "types": ["node"],
+    "moduleResolution": "bundler",
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
@@ -45,6 +46,12 @@
    "playwright.config.ts",
     "types/**/*.ts",
     "tests/**/*.ts",
+<<<<<<< Updated upstream
     "module-*/**/*.ts"
+=======
+    "module-*/**/*.ts",
+    "types/**/*.d.ts",
+    "pages/**/*.ts",
+>>>>>>> Stashed changes
   ]
 }
