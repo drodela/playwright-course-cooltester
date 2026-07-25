@@ -1,8 +1,8 @@
 export type CountryCoded= "MX"|"US"|"CH"|"JP";
-export type Corrency= "MXN"|"USD"|"CHF"|"JPY";
+export type Currency= "MXN"|"USD"|"CHF"|"JPY";
 export type  Role = "customer";
 
-export interface Use{
+export interface User{
 username: string;
 password: string;
 role: Role;
@@ -12,11 +12,11 @@ description?: string;
 export interface Market{
   code: CountryCoded;
   currency: Currency;
-  fullname: string;
+  fullName: string;
   country: string;
   phone: string;
   address: string;
   colonia?: string;
-  zipcode: string;
+  zipCode: string;
   taxRate?: number;
 }
