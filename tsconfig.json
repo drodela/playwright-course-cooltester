@@ -7,7 +7,7 @@
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
+    "module": "esnext",
     "target": "esnext",
     "types": ["node"],
     "moduleResolution": "bundler",
@@ -36,7 +36,7 @@
     // Recommended Options
     "strict": true,
     "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
+    "verbatimModuleSyntax": false,
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
@@ -46,12 +46,8 @@
    "playwright.config.ts",
     "types/**/*.ts",
     "tests/**/*.ts",
-<<<<<<< Updated upstream
-    "module-*/**/*.ts"
-=======
     "module-*/**/*.ts",
-    "types/**/*.d.ts",
-    "pages/**/*.ts",
->>>>>>> Stashed changes
+    "types/**/*.d.ts"
+
   ]
 }

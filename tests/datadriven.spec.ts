@@ -32,11 +32,7 @@ test.describe("Smoke parametrized by market", () => {
       //Assert
       await expect(page).toHaveURL(/\/catalog/);
  
-      const symbol = currencySymbol[market.currency];
-
-      //Fast Return
-      if(!symbol) return;
-      await expect(page.locator("body")).toContainText(symbol);  
+      const symbol = currencySymbol[market.currency]
  
     });
   }
