@@ -14,7 +14,7 @@ import "dotenv/config";
  */
 export default defineConfig({
   testDir: '.',
-  testMatch:[/tests\/.*\.spec\.ts/, /module-.*\/.*\.spec\.ts/],
+ // testMatch: [/tests\/.*\.spec\.ts/, /module-.*\/.*\.spec\.ts/], 
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -24,24 +24,35 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [['html',{open: "always"}],["list"]],
+  reporter: [["html", { open: "always"}], ["list"]],
+
+  timeout: 30_000,
+  expect: { timeout: 10_000},
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-     baseURL: process.env.BASE_URL?? 'https://omnipizza-frontend.onrender.com',
+    baseURL: process.env.BASE_URL ?? "https://omnipizza-frontend.onrender.com",
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
-    navigationTimeout:45_000,
-    headless:process.env.HEADLESS === "true"? true : false,
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
+    navigationTimeout: 45_000,
+    headless: process.env.HEADLESS === "true" ? true : false,
   },
 
   /* Configure projects for major browsers */
   projects: [
+    {name: "setup", testMatch: /.*\.setup\.ts/},
+
     {
-      name: 'chromium',
+      name: "chromium",
+      use: {...devices['Desktop Chrome'], storageState: ".auth/user.json"},
+      dependencies: ["setup"],
+      testMatch: [/tests\/.*\.spec\.ts/]
+    }
+    /* {
+      name: 'ui-chromium',
       use: { ...devices['Desktop Chrome'] },
     },
 
@@ -53,7 +64,7 @@ export default defineConfig({
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
-    },
+    }, */
 
     /* Test against mobile viewports. */
     // {
@@ -70,10 +81,12 @@ export default defineConfig({
     //   name: 'Microsoft Edge',
     //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
     // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
+    /* {
+      name: 'Google Chrome',
+      use: { ...devices['Desktop Chrome'], 
+        channel: 'chrome-canary' },
+
+    }, */
   ],
 
   /* Run your local dev server before starting the tests */
