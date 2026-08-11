@@ -1,4 +1,4 @@
-  {
+{
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
@@ -49,6 +49,7 @@
     "module-*/**/*.ts",
     "types/**/*.d.ts",
     "pages/**/*.ts",
-    "fixtures/**/*.ts"
+    "fixtures/**/*.ts",
+    "services/**/*.ts"
   ]
 }

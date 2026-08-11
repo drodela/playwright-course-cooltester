@@ -1,5 +1,5 @@
 {
-  "name": "CursoPlaywrightG",
+  "name": "playwright-arch-course-sat",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -8,7 +8,8 @@
     "report": "playwright show-report",
     "test:chrome": "playwright test --project=ui-chromium",
     "test:headed": "playwright test --headed",
-    "test:debug": "playwright test --debug"
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui"
   },
   "keywords": [],
   "author": "",
@@ -16,7 +17,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^11.6.0",
+      "version": "^11.2.2",
       "onFail": "download"
     }
   },
@@ -25,7 +26,6 @@
     "@playwright/test": "^1.60.0",
     "@types/node": "^25.9.3",
     "dotenv": "^17.4.2",
-    "tsx": "^4.23.0",
     "typescript": "^6.0.3"
   }
 }
